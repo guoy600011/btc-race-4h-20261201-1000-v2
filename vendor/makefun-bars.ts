@@ -180,7 +180,7 @@ export class BarsState {
   }
 
   /** The most a buy of the symbol may spend in one reply under caps.max_weight_bps (before other buys of it). */
-  weightRoom(symbol: bigint): bigint {
+  weightRoom(symbol: string): bigint {
     const room = (BigInt(this.hello.caps.max_weight_bps) * this.equity) / BPS - this.value(symbol, this.positions.get(symbol)?.qty ?? 0n);
     return room > 0n ? room : 0n;
   }
